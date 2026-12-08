@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Catalogue – Week 6 Day 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+
+    <!-- Offline banner -->
+    <div
+      id="offline-banner"
+      class="hidden fixed top-0 inset-x-0 z-50 bg-yellow-400 text-yellow-900 text-center py-2 text-sm font-medium"
+      role="status"
+    >
+      ⚠️ You are offline. Some features may not work.
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-gray-800">🛒 Product Catalogue</h1>
+        <div class="flex gap-3 items-center">
+          <!-- Fake login/logout for 401 testing -->
+          <button
+            id="btn-toggle-token"
+            class="text-sm px-3 py-1.5 rounded bg-indigo-600 text-white hover:bg-indigo-700"
+          >
+            Remove Token (simulate 401)
+          </button>
+          <span id="token-status" class="text-xs text-gray-500">Token: present</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+      <!-- Search & filter bar -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-8">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search products…"
+          class="flex-1 border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <select
+          id="category-select"
+          class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        >
+          <option value="">All categories</option>
+        </select>
+        <button
+          id="btn-load"
+          class="bg-indigo-600 text-white rounded-lg px-5 py-2 text-sm font-medium hover:bg-indigo-700"
+        >
+          Load
+        </button>
+      </div>
+
+      <!-- Error / skeleton / content area -->
+      <div id="status-area"></div>
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <!-- Product detail modal -->
+      <div
+        id="modal-backdrop"
+        class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+      >
+        <div
+          id="modal-content"
+          class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 relative"
+        >
+          <button
+            id="modal-close"
+            class="absolute top-3 right-4 text-gray-400 hover:text-gray-700 text-2xl leading-none"
+          >
+            ×
+          </button>
+          <div id="modal-body"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Fake login page (shown when 401 interceptor triggers) -->
+    <div
+      id="fake-login"
+      class="hidden fixed inset-0 bg-white z-50 flex items-center justify-center"
+    >
+      <div class="max-w-sm w-full bg-white border border-gray-200 rounded-2xl shadow-xl p-8 text-center">
+        <h2 class="text-xl font-bold text-gray-800 mb-2">Session Expired</h2>
+        <p class="text-gray-500 text-sm mb-6">Your session has expired. Please log in again.</p>
+        <button
+          id="fake-login-btn"
+          class="w-full bg-indigo-600 text-white rounded-lg py-2 font-medium hover:bg-indigo-700"
+        >
+          Log in
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
